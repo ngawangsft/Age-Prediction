@@ -1,71 +1,24 @@
 # Computer Vision Age Prediction for Alcohol Sales Compliance
 
-## Project Overview
-This project focuses on predicting the **age of customers from photos** using computer vision techniques. The goal is to help **Good Seed**, a supermarket chain, reduce the risk of selling alcohol to underage customers by using automated age estimation as a **screening tool** at checkout.
-
+## Overview
+This project predicts the age of customers from photos using computer vision techniques.
+It was designed to help Good Seed, a supermarket chain, reduce the risk of selling alcohol to underage customers by providing an automated screening tool at checkout.
 Cameras installed at checkout capture images when alcohol is purchased. A deep learning model estimates the customer’s age, allowing staff to flag potentially underage buyers for manual ID verification.
-
----
 
 ## Business Problem
 Selling alcohol to minors can lead to legal penalties and reputational damage. Manual ID checks are effective but time-consuming and inconsistent.
 
-**Objective:**  
-Evaluate whether a computer vision model can reliably estimate customer age from images to assist staff in enforcing alcohol laws.
+An automated age prediction system helps the store:
+- Quickly flag potentially underage buyers
+- Reduce human error in ID verification
+- Support staff decision-making and compliance enforcement
+**Objective** Build a computer vision model that can reliably estimate customer age from images to assist staff in enforcing alcohol laws.
 
----
-
-## Dataset
-- Images of people with labeled ages
-- Data split into training and validation sets
-- Images processed using generators for efficient loading
-
----
-
-## Tools & Technologies
-- **Python**
-- **TensorFlow / Keras**
-- **ResNet50 (pretrained on ImageNet)**
-- **pandas, NumPy**
-- **Matplotlib / Seaborn**
-- **Jupyter Notebook**
-
----
-
-## Methodology
-
-### 1. Exploratory Data Analysis (EDA)
-- Examined dataset size and structure
-- Reviewed age distribution
-- Visualized sample images to understand lighting, pose, and variability
-
-### 2. Data Preprocessing
-- Normalized image pixel values
-- Used `ImageDataGenerator` for train/validation splitting
-- Applied data loading pipelines for efficient training
-
-### 3. Model Architecture
-A convolutional neural network using **ResNet50** as a backbone:
-
-- Pretrained ResNet50 (feature extraction)
-- Global Average Pooling
-- Dense output layer for age regression
-- Optimized using **Adam optimizer**
-- Loss function: **Mean Squared Error (MSE)**
-- Evaluation metric: **Mean Absolute Error (MAE)**
-
-```python
-ResNet50 (ImageNet weights)
-→ GlobalAveragePooling2D
-→ Dense(1, activation='relu')
-```
-
-## Model Training
-- Trained for 20 epochs using a GPU-trained model
-- Monitored training and validation MAE
-- Evaluated learning trends and overfitting behavior
-
-## Results
+## Highlights and Key Results
+- Trained a convolutional neural network using ResNet50 (pretrained on ImageNet)
+- Implemented ImageDataGenerator pipelines for efficient batch loading of images
+- Explored the dataset, visualized age distributions, and sampled images for quality assessment
+- Achieved a best validation MAE of ~6.64 years, suitable for first-pass screening
 
 ### Model Performance Summary
 | Epoch | Train MAE | Validation MAE | Notes |
@@ -80,13 +33,30 @@ ResNet50 (ImageNet weights)
 - **Best validation MAE:** ~6.64 years  
 - **Final validation MAE:** ~7.65 years
 
-## Interpretation
-- The model predicts age with an average error of approximately **6–7 years**
-- Performance improves significantly during early and mid training epochs
-- Slight overfitting appears in later epochs
-- Suitable as a screening system, not full automation
+## Final Model
+The final model is a ResNet50-based convolutional neural network trained for age regression
+- Pretrained ResNet50 backbone for feature extraction
+- Global Average Pooling and Dense output layer
+- Optimized with Adam optimizer and MSE loss
+- Provides a first-pass age estimate for screening purposes, not for strict legal enforcement
 
+## Tools and Technologies
+Python, TensorFlow/Keras, ResNet50, pandas, NumPy, Matplotlib/Seaborn, Jupyter Notebook
 
-## Conclusion
-This project demonstrates that computer vision can meaningfully assist retail operations by estimating customer age from images. While the current model is not accurate enough for strict legal enforcement, it provides strong value as an automated first-pass filter when paired with manual ID verification, improving efficiency and compliance.
+## Dataset
+The dataset is the APPA-REAL database, containing 7,591 images with associated real and apparent age labels.
+- Download the dataset here: APPA-REAL Dataset
+- Place the dataset in the datasets/faces/ folder
+- Key files:
+    * labels.csv — contains file_name and real_age columns
+    * final_files/ — contains all images (train, valid, test)
+Note: The dataset is large; use generators (ImageDataGenerator) to load images batch-by-batch to avoid memory issues.
 
+Load the labels in your notebook with:
+`df = pd.read_csv('/datasets/faces/labels.csv')`
+
+## How to Run
+1) Clone or download the repository.
+2) Download the APPA-REAL dataset and place it in datasets/faces/.
+3) Open age_prediction.ipynb in Jupyter Notebook or VS Code.
+4) Run the notebook cells to replicate the analysis and model results.
