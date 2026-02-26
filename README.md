@@ -12,6 +12,7 @@ An automated age prediction system helps the store:
 - Quickly flag potentially underage buyers
 - Reduce human error in ID verification
 - Support staff decision-making and compliance enforcement
+
 **Objective** Build a computer vision model that can reliably estimate customer age from images to assist staff in enforcing alcohol laws.
 
 ## Highlights and Key Results
@@ -45,7 +46,7 @@ Python, TensorFlow/Keras, ResNet50, pandas, NumPy, Matplotlib/Seaborn, Jupyter N
 
 ## Dataset
 The dataset is the APPA-REAL database, containing 7,591 images with associated real and apparent age labels.
-- Download the dataset here: APPA-REAL Dataset
+- Download the dataset here: [APPA-REAL Dataset](https://chalearnlap.cvc.uab.es/dataset/26/description/)
 - Place the dataset in the datasets/faces/ folder
 - Key files:
     * labels.csv — contains file_name and real_age columns
